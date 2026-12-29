@@ -25,7 +25,7 @@ public class Inventory {
 
     public List<String> lowStock() {
         return quantity.keySet().stream()
-                .filter(sku -> quantity.get(sku) < reorderLevel.get(sku))
+                .filter(sku -> quantity.get(sku) <= reorderLevel.get(sku))
                 .sorted()
                 .collect(Collectors.toList());
     }
